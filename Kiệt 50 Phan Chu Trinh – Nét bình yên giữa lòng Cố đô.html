@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiệt 50 Phan Chu Trinh – Nét bình yên giữa lòng Cố đô Huế</title>
+    
+    <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hue-cream': '#FAF8F5',
+                        'hue-sand': '#F1ECE4',
+                        'hue-purple': '#4A235A',
+                        'hue-purple-light': '#6C3483',
+                        'hue-purple-soft': '#F3EDF6',
+                        'hue-moss': '#2D5A4A',
+                        'hue-moss-light': '#3D7A64',
+                        'hue-moss-soft': '#EBF3F0',
+                        'hue-charcoal': '#2C2C2C',
+                        'hue-gold': '#B8965A',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Tinh chỉnh thẩm mỹ tinh tế mang nét Huế */
+        body {
+            background-color: #FAF8F5;
+            color: #2C2C2C;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        
+        /* Họa tiết đường viền lấy cảm hứng từ gạch bông / kiến trúc Huế */
+        .hue-pattern-bg {
+            background-color: #FAF8F5;
+            background-image: radial-gradient(#4A235A 0.6px, transparent 0.6px), radial-gradient(#2D5A4A 0.6px, #FAF8F5 0.6px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            opacity: 0.96;
+        }
+
+        .soft-shadow {
+            box-shadow: 0 10px 30px -10px rgba(74, 35, 90, 0.08);
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px -12px rgba(45, 90, 74, 0.14);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-hue-purple selection:text-white">
+
+    <!-- 1. Header & Thanh điều hướng cố định -->
+    <header class="sticky top-0 z-50 bg-hue-cream/90 backdrop-blur-md border-b border-hue-purple/10 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Kiệt 50 -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-hue-purple text-hue-cream flex items-center justify-center shadow-sm group-hover:bg-hue-moss transition-colors">
+                        <!-- Biểu tượng cổng kiệt & mái ngói Huế tối giản -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10l9-6 9 6" />
+                            <path d="M5 10v10h14V10" />
+                            <path d="M9 20v-6a3 3 0 0 1 6 0v6" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl tracking-tight text-hue-purple block leading-none">Kiệt 50</span>
+                        <span class="text-[11px] uppercase tracking-widest text-hue-moss font-medium">Phan Chu Trinh • Huế</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-hue-charcoal/85">
+                    <a href="#gioi-thieu" class="hover:text-hue-purple transition-colors">Giới thiệu</a>
+                    <a href="#kham-pha" class="hover:text-hue-purple transition-colors">Khám phá</a>
+                    <a href="#ban-tin" class="hover:text-hue-purple transition-colors">Bản tin</a>
+                    <a href="#vi-tri" class="hover:text-hue-purple transition-colors">Vị trí</a>
+                    <a href="#lien-he" class="px-4 py-2 rounded-full bg-hue-purple text-white hover:bg-hue-purple-light transition-colors shadow-sm">
+                        Liên hệ
+                    </a>
+                </nav>
+
+                <!-- Nút mở menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl text-hue-purple hover:bg-hue-purple-soft transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-hue-cream border-t border-hue-purple/10 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#gioi-thieu" class="block px-4 py-3 rounded-xl hover:bg-hue-purple-soft text-hue-charcoal font-medium">Giới thiệu</a>
+            <a href="#kham-pha" class="block px-4 py-3 rounded-xl hover:bg-hue-purple-soft text-hue-charcoal font-medium">Khám phá quanh kiệt</a>
+            <a href="#ban-tin" class="block px-4 py-3 rounded-xl hover:bg-hue-purple-soft text-hue-charcoal font-medium">Bản tin tổ dân phố</a>
+            <a href="#vi-tri" class="block px-4 py-3 rounded-xl hover:bg-hue-purple-soft text-hue-charcoal font-medium">Vị trí & Chỉ đường</a>
+            <a href="#lien-he" class="block px-4 py-3 rounded-xl bg-hue-purple text-white text-center font-medium mt-2">Liên hệ cộng đồng</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-hue-purple/10">
+        <!-- Nền trang trí nhẹ nhàng -->
+        <div class="absolute inset-0 bg-gradient-to-br from-hue-purple-soft/60 via-hue-cream to-hue-moss-soft/60 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-hue-purple/5 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-hue-moss/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Cột chữ Hero -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-hue-moss-soft text-hue-moss text-xs sm:text-sm font-medium border border-hue-moss/15">
+                        <span class="w-2 h-2 rounded-full bg-hue-moss"></span>
+                        Phường Thuận Hóa • TP. Huế
+                    </div>
+                    
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-hue-purple leading-[1.18] tracking-tight">
+                        Kiệt 50 Phan Chu Trinh <br class="hidden sm:inline">
+                        <span class="italic font-medium text-hue-moss">Nét bình yên giữa lòng Cố đô</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-hue-charcoal/80 leading-relaxed max-w-2xl">
+                        Ẩn mình sau nhịp sống rộn ràng bên dòng sông An Cựu, con kiệt nhỏ rợp bóng cây xanh lưu giữ trọn vẹn sự tĩnh lặng, nếp sống hiền hòa và tình làng nghĩa xóm ấm áp đặc trưng của người Huế.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="#kham-pha" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-hue-purple text-white font-medium hover:bg-hue-purple-light transition-all shadow-md hover:shadow-lg">
+                            <span>Khám phá quanh kiệt</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                        <a href="#ban-tin" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-hue-moss border border-hue-moss/30 font-medium hover:bg-hue-moss-soft transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                            </svg>
+                            <span>Xem bản tin tổ dân phố</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cột hình minh họa nghệ thuật (Inline SVG + Thẻ thơ Huế) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white rounded-3xl p-6 sm:p-8 soft-shadow border border-hue-purple/10">
+                        <div class="aspect-[4/3] rounded-2xl bg-gradient-to-b from-[#ECE4F0] via-[#F7F3EC] to-[#DFECE6] overflow-hidden relative flex items-center justify-center border border-hue-moss/10">
+                            <!-- Minh họa con kiệt nhỏ, hàng chè tàu và sông An Cựu -->
+                            <svg viewBox="0 0 400 300" class="w-full h-full">
+                                <!-- Mặt trời chiều Huế -->
+                                <circle cx="290" cy="80" r="34" fill="#F2D7A1" opacity="0.75"/>
+                                <!-- Dãy núi mờ xa -->
+                                <path d="M0 190 Q80 140 160 175 T320 165 T400 185 L400 300 L0 300 Z" fill="#C9D6CE" opacity="0.6"/>
+                                <!-- Con đường kiệt lát sạch -->
+                                <path d="M145 300 L185 180 L215 180 L255 300 Z" fill="#E3DACB"/>
+                                <path d="M198 180 L202 180 L206 300 L194 300 Z" fill="#FAF8F5" opacity="0.5"/>
+                                <!-- Tường rào & mái ngói nhà vườn bên trái -->
+                                <rect x="10" y="160" width="135" height="95" rx="6" fill="#FAF8F5" stroke="#4A235A" stroke-opacity="0.18"/>
+                                <path d="M0 165 L75 115 L155 165 Z" fill="#4A235A"/>
+                                <path d="M12 162 L75 121 L142 162" stroke="#FAF8F5" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+                                <rect x="55" y="195" width="38" height="60" rx="18" fill="#2D5A4A" opacity="0.85"/>
+                                <!-- Hàng cây xanh rợp bóng bên phải -->
+                                <rect x="260" y="175" width="130" height="80" rx="6" fill="#F4EFE6" stroke="#2D5A4A" stroke-opacity="0.2"/>
+                                <path d="M250 180 L325 130 L400 180 Z" fill="#2D5A4A"/>
+                                <!-- Vòm cây phượng / sứ hoa trắng -->
+                                <circle cx="152" cy="142" r="28" fill="#3D7A64" opacity="0.85"/>
+                                <circle cx="132" cy="155" r="20" fill="#2D5A4A" opacity="0.9"/>
+                                <circle cx="248" cy="148" r="24" fill="#3D7A64" opacity="0.85"/>
+                                <circle cx="272" cy="138" r="18" fill="#6C3483" opacity="0.28"/>
+                                <!-- Cổng kiệt 50 -->
+                                <rect x="172" y="152" width="56" height="32" rx="4" fill="#4A235A"/>
+                                <text x="200" y="172" text-anchor="middle" fill="#FAF8F5" font-size="11" font-family="serif" font-weight="bold">KIỆT 50</text>
+                                <!-- Đèn lồng ấm áp -->
+                                <line x1="168" y1="158" x2="168" y2="168" stroke="#B8965A" stroke-width="1.5"/>
+                                <circle cx="168" cy="172" r="5" fill="#E6B86A"/>
+                                <line x1="232" y1="158" x2="232" y2="168" stroke="#B8965A" stroke-width="1.5"/>
+                                <circle cx="232" cy="172" r="5" fill="#E6B86A"/>
+                            </svg>
+                        </div>
+
+                        <div class="mt-5 flex items-start justify-between gap-4">
+                            <div>
+                                <p class="font-serif italic text-hue-purple text-base leading-snug">
+                                    “Chiều nghiêng nắng nhẹ bờ sông An Cựu,<br>về kiệt nhỏ nghe gió khẽ lay cành...”
+                                </p>
+                                <p class="text-xs text-hue-charcoal/60 mt-2">Góc nhỏ bình yên giữa trung tâm TP. Huế</p>
+                            </div>
+                            <span class="shrink-0 px-3 py-1 rounded-full bg-hue-purple-soft text-hue-purple text-xs font-semibold">
+                                ~250m sâu
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Giới thiệu & Đặc trưng -->
+    <section id="gioi-thieu" class="py-16 sm:py-24 bg-hue-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-hue-moss">Nét riêng khó lẫn</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-hue-purple mt-2">Đặc trưng của Kiệt 50 Huế</h2>
+                <p class="text-hue-charcoal/75 mt-3 leading-relaxed">
+                    Không chỉ là một lối đi nhỏ nối vào khu dân cư, kiệt 50 Phan Chu Trinh mang trong mình nhịp sống chậm rãi, thân tình và rất dễ mến.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Thẻ 1 -->
+                <div class="bg-white rounded-3xl p-6 border border-hue-purple/10 soft-shadow card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-hue-purple-soft text-hue-purple flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-hue-purple mb-2">Yên bình & Tĩnh lặng</h3>
+                    <p class="text-sm text-hue-charcoal/75 leading-relaxed">
+                        Cách xa tiếng còi xe ồn ào của đường lớn chỉ vài bước chân, buổi sáng thức dậy nghe tiếng chim hót và gió mát.
+                    </p>
+                </div>
+
+                <!-- Thẻ 2 -->
+                <div class="bg-white rounded-3xl p-6 border border-hue-moss/15 soft-shadow card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-hue-moss-soft text-hue-moss flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-hue-moss mb-2">Rợp bóng cây xanh</h3>
+                    <p class="text-sm text-hue-charcoal/75 leading-relaxed">
+                        Dọc các bức tường rào là giàn hoa giấy, hàng cây cảnh và những khoảng sân nhỏ xanh mát quanh năm.
+                    </p>
+                </div>
+
+                <!-- Thẻ 3 -->
+                <div class="bg-white rounded-3xl p-6 border border-hue-purple/10 soft-shadow card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-hue-purple-soft text-hue-purple flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-hue-purple mb-2">Kết nối thuận tiện</h3>
+                    <p class="text-sm text-hue-charcoal/75 leading-relaxed">
+                        Dễ dàng ra đường lớn Phan Chu Trinh, dạo bộ ven sông An Cựu và chỉ vài phút di chuyển tới trung tâm.
+                    </p>
+                </div>
+
+                <!-- Thẻ 4 -->
+                <div class="bg-white rounded-3xl p-6 border border-hue-moss/15 soft-shadow card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-hue-moss-soft text-hue-moss flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-hue-moss mb-2">Tình làng nghĩa xóm</h3>
+                    <p class="text-sm text-hue-charcoal/75 leading-relaxed">
+                        Bà con trong kiệt sống chan hòa, giữ gìn vệ sinh chung và luôn sẵn lòng giúp đỡ lẫn nhau trong đời sống hằng ngày.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Khám phá & Tiện ích quanh kiệt (Có bộ lọc tương tác bằng JS) -->
+    <section id="kham-pha" class="py-16 sm:py-24 bg-hue-sand/55 border-y border-hue-purple/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-hue-moss">Gợi ý quanh đây</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-hue-purple mt-2">Khám phá & Tiện ích quanh kiệt</h2>
+                    <p class="text-hue-charcoal/75 mt-2 max-w-xl">
+                        Những góc cà phê dịu dàng, quán ăn đậm vị Huế và tiện ích thiết yếu chỉ cách đầu kiệt vài phút đi bộ hoặc chạy xe.
+                    </p>
+                </div>
+
+                <!-- Bộ lọc danh mục -->
+                <div id="filter-buttons" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all bg-hue-purple text-white shadow-sm">
+                        Tất cả
+                    </button>
+                    <button data-filter="cafe-food" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-hue-charcoal border border-hue-purple/15 hover:border-hue-purple/40">
+                        Cà phê & Ẩm thực
+                    </button>
+                    <button data-filter="service" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-hue-charcoal border border-hue-purple/15 hover:border-hue-purple/40">
+                        Dịch vụ & Tiện lợi
+                    </button>
+                    <button data-filter="stay" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-hue-charcoal border border-hue-purple/15 hover:border-hue-purple/40">
+                        Lưu trú
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lưới hiển thị địa điểm -->
+            <div id="places-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Nội dung sẽ được render tự động bằng JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Bảng tin cộng đồng tương tác -->
+    <section id="ban-tin" class="py-16 sm:py-24 bg-hue-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-semibold uppercase tracking-widest text-hue-moss">Kết nối bà con</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-hue-purple mt-2">Bảng tin cộng đồng Kiệt 50</h2>
+                <p class="text-hue-charcoal/75 mt-2">
+                    Cập nhật các thông báo sinh hoạt tổ dân phố, lịch dọn vệ sinh đường kiệt và chia sẻ ghi chú nhanh giữa các hộ dân.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Cột danh sách thông báo -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div id="bulletin-list" class="space-y-4">
+                        <!-- Render từ JS + localStorage -->
+                    </div>
+                </div>
+
+                <!-- Cột Form thêm ghi chú / thông báo mới -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-hue-purple/15 soft-shadow sticky top-24">
+                        <h3 class="font-serif text-xl font-bold text-hue-purple mb-1">Đăng ghi chú / thông báo mới</h3>
+                        <p class="text-xs text-hue-charcoal/65 mb-5">Nội dung được lưu tạm trên trình duyệt của bạn (localStorage).</p>
+
+                        <form id="bulletin-form" class="space-y-4">
+                            <div>
+                                <label for="note-title" class="block text-sm font-medium text-hue-charcoal mb-1">Tiêu đề</label>
+                                <input type="text" id="note-title" required placeholder="VD: Nhờ bà con thu dọn xe để quét kiệt..." class="w-full px-4 py-2.5 rounded-xl bg-hue-cream border border-hue-purple/20 focus:outline-none focus:ring-2 focus:ring-hue-purple/30 text-sm">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="note-category" class="block text-sm font-medium text-hue-charcoal mb-1">Chuyên mục</label>
+                                    <select id="note-category" class="w-full px-3 py-2.5 rounded-xl bg-hue-cream border border-hue-purple/20 focus:outline-none focus:ring-2 focus:ring-hue-purple/30 text-sm">
+                                        <option value="Vệ sinh">Vệ sinh xanh</option>
+                                        <option value="Sinh hoạt">Sinh hoạt tổ</option>
+                                        <option value="An toàn">An toàn trật tự</option>
+                                        <option value="Chia sẻ">Chia sẻ hàng xóm</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="note-author" class="block text-sm font-medium text-hue-charcoal mb-1">Người đăng</label>
+                                    <input type="text" id="note-author" placeholder="VD: Cô Lan (Nhà số 12)" class="w-full px-3 py-2.5 rounded-xl bg-hue-cream border border-hue-purple/20 focus:outline-none focus:ring-2 focus:ring-hue-purple/30 text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="note-content" class="block text-sm font-medium text-hue-charcoal mb-1">Nội dung chi tiết</label>
+                                <textarea id="note-content" rows="3" required placeholder="Nhập lời nhắn hoặc thông báo cho bà con trong kiệt..." class="w-full px-4 py-2.5 rounded-xl bg-hue-cream border border-hue-purple/20 focus:outline-none focus:ring-2 focus:ring-hue-purple/30 text-sm resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-hue-moss text-white font-medium hover:bg-hue-moss-light transition-colors shadow-sm flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                <span>Đăng lên bảng tin</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Vị trí & Hướng dẫn di chuyển -->
+    <section id="vi-tri" class="py-16 sm:py-24 bg-hue-sand/55 border-t border-hue-purple/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Bản đồ minh họa cách điệu -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 soft-shadow border border-hue-purple/10">
+                        <div class="rounded-2xl overflow-hidden bg-[#EEF3F0] border border-hue-moss/15 relative">
+                            <svg viewBox="0 0 520 380" class="w-full h-auto block">
+                                <!-- Dòng sông An Cựu uốn lượn -->
+                                <path d="M0 100 Q150 60 280 120 T520 95 L520 148 Q380 175 260 160 T0 155 Z" fill="#A9CDD3" opacity="0.7"/>
+                                <text x="390" y="132" fill="#2A5B64" font-size="11" font-style="italic" font-family="sans-serif">Sông An Cựu</text>
+
+                                <!-- Các tuyến đường chính -->
+                                <path d="M0 190 L520 185" stroke="#FFFFFF" stroke-width="18"/>
+                                <path d="M0 190 L520 185" stroke="#D5CEC2" stroke-width="1.5" stroke-dasharray="6,6"/>
+                                <text x="45" y="194" fill="#4A235A" font-size="12" font-weight="bold" font-family="sans-serif">Đường Phan Chu Trinh</text>
+
+                                <!-- Cầu An Cựu / Hùng Vương -->
+                                <path d="M350 0 L365 380" stroke="#FFFFFF" stroke-width="14"/>
+                                <text x="378" y="250" fill="#555" font-size="10" font-family="sans-serif">Hướng Chợ An Cựu</text>
+
+                                <!-- Kiệt 50 Phan Chu Trinh -->
+                                <path d="M230 195 L230 330" stroke="#4A235A" stroke-width="12" stroke-linecap="round"/>
+                                <path d="M230 195 L230 330" stroke="#FAF8F5" stroke-width="2" stroke-dasharray="4,4"/>
+
+                                <!-- Điểm đánh dấu Kiệt 50 -->
+                                <circle cx="230" cy="240" r="24" fill="#4A235A" opacity="0.16"/>
+                                <circle cx="230" cy="240" r="11" fill="#4A235A"/>
+                                <circle cx="230" cy="240" r="4.5" fill="#FAF8F5"/>
+                                <rect x="115" y="224" width="96" height="30" rx="8" fill="#4A235A"/>
+                                <text x="163" y="243" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold" font-family="sans-serif">Kiệt 50 PCT</text>
+
+                                <!-- Ghi chú Ga Huế bên trái -->
+                                <rect x="16" y="34" width="110" height="28" rx="14" fill="#FFFFFF" stroke="#2D5A4A" stroke-opacity="0.3"/>
+                                <text x="71" y="52" text-anchor="middle" fill="#2D5A4A" font-size="11" font-weight="600" font-family="sans-serif">← Ga Huế (~1.5km)</text>
+
+                                <!-- Ghi chú Cầu Trường Tiền phía trên -->
+                                <rect x="200" y="18" width="142" height="28" rx="14" fill="#FFFFFF" stroke="#4A235A" stroke-opacity="0.3"/>
+                                <text x="271" y="36" text-anchor="middle" fill="#4A235A" font-size="11" font-weight="600" font-family="sans-serif">↑ Cầu Trường Tiền (~1.8km)</text>
+                            </svg>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between px-1 text-xs text-hue-charcoal/65">
+                            <span>Bản đồ minh họa khu vực Kiệt 50</span>
+                            <span class="font-medium text-hue-moss">Đường kiệt rộng, xe máy tránh nhau thoải mái</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thông tin địa chỉ & Khoảng cách -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-hue-moss">Dễ tìm & Dễ đi</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-hue-purple mt-2">Vị trí & Hướng dẫn di chuyển</h2>
+                        <p class="text-hue-charcoal/80 mt-3 leading-relaxed">
+                            Từ đường Phan Chu Trinh, bạn di chuyển dọc theo bờ sông An Cựu đến số nhà 50. Cổng kiệt 50 nằm ngay bên lề đường, dễ nhận biết với bảng tên rõ ràng và hàng cây xanh mát bên trong.
+                        </p>
+                    </div>
+
+                    <!-- Khoảng cách tới các điểm nổi bật -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        <div class="bg-white rounded-2xl p-4 border border-hue-purple/10 text-center">
+                            <p class="font-serif font-bold text-xl text-hue-purple">~1.8 km</p>
+                            <p class="text-xs text-hue-charcoal/70 mt-1">Cầu Trường Tiền</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-hue-moss/15 text-center">
+                            <p class="font-serif font-bold text-xl text-hue-moss">~600 m</p>
+                            <p class="text-xs text-hue-charcoal/70 mt-1">Chợ An Cựu</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-hue-purple/10 text-center">
+                            <p class="font-serif font-bold text-xl text-hue-purple">~1.5 km</p>
+                            <p class="text-xs text-hue-charcoal/70 mt-1">Ga Huế</p>
+                        </div>
+                    </div>
+
+                    <!-- Hộp địa chỉ & Nút sao chép nhanh -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-hue-purple/15 soft-shadow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-hue-moss font-semibold">Địa chỉ đầy đủ</p>
+                            <p id="address-text" class="text-sm sm:text-base font-medium text-hue-charcoal mt-0.5">
+                                Kiệt 50 đường Phan Chu Trinh, phường Thuận Hóa, TP. Huế
+                            </p>
+                        </div>
+                        <button id="copy-address-btn" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-hue-purple text-white text-sm font-medium hover:bg-hue-purple-light transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Sao chép địa chỉ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer id="lien-he" class="bg-hue-purple text-hue-cream pt-14 pb-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 pb-10 border-b border-white/15">
+                <!-- Cột 1 -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="font-serif font-bold text-2xl text-white">Kiệt 50</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/15 text-hue-cream">TP. Huế</span>
+                    </div>
+                    <p class="text-sm text-hue-cream/80 leading-relaxed max-w-xs">
+                        Trang thông tin cộng đồng dành cho cư dân, bạn bè và du khách yêu mến nét bình yên của Kiệt 50 đường Phan Chu Trinh, Cố đô Huế.
+                    </p>
+                </div>
+
+                <!-- Cột 2 -->
+                <div>
+                    <h4 class="font-serif font-semibold text-lg text-white mb-3">Liên kết nhanh</h4>
+                    <ul class="space-y-2 text-sm text-hue-cream/80">
+                        <li><a href="#gioi-thieu" class="hover:text-white transition-colors">Giới thiệu & Đặc trưng</a></li>
+                        <li><a href="#kham-pha" class="hover:text-white transition-colors">Khám phá quanh kiệt</a></li>
+                        <li><a href="#ban-tin" class="hover:text-white transition-colors">Bản tin tổ dân phố</a></li>
+                        <li><a href="#vi-tri" class="hover:text-white transition-colors">Vị trí & Hướng dẫn đường đi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 3 -->
+                <div>
+                    <h4 class="font-serif font-semibold text-lg text-white mb-3">Thông tin liên hệ cộng đồng</h4>
+                    <ul class="space-y-2 text-sm text-hue-cream/80">
+                        <li>📍 Kiệt 50 đường Phan Chu Trinh, phường Thuận Hóa, TP. Huế</li>
+                        <li>📞 Liên hệ tổ dân phố: 0234 382 xxxx (giờ hành chính)</li>
+                        <li>✉️ Email: congdong.kiet50pct@hue.local</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-hue-cream/65">
+                <p>© 2026 Cộng đồng Kiệt 50 Phan Chu Trinh, TP. Huế. Bảo lưu mọi quyền.</p>
+                <p>Thiết kế mang đậm nét ấm cúng & thanh lịch xứ Huế.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Thông báo nổi (Toast) thay thế cho alert() -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-hue-charcoal text-white text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        Đã sao chép địa chỉ!
+    </div>
+
+    <!-- JavaScript tương tác -->
+    <script>
+        // ===== 1. Điều khiển Menu Mobile =====
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconPath = document.getElementById('menu-icon-path');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuIconPath.setAttribute('d', isHidden ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            });
+        });
+
+        // ===== 2. Hàm hiển thị Toast thông báo nhẹ nhàng =====
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        // ===== 3. Khám phá & Tiện ích quanh kiệt (Bộ lọc tương tác) =====
+        const placesData = [
+            {
+                id: 1,
+                name: 'Cà phê Vườn Sông',
+                category: 'cafe-food',
+                categoryLabel: 'Cà phê & Ẩm thực',
+                distance: '120 m từ đầu kiệt',
+                desc: 'Quán cà phê muối và trà sen yên tĩnh, view nhìn thẳng ra bờ sông An Cựu mát rượi mỗi buổi sáng.',
+                badgeColor: 'bg-hue-purple-soft text-hue-purple'
+            },
+            {
+                id: 2,
+                name: 'Bún Bò Mệ Kéo (Khu vực Phan Chu Trinh)',
+                category: 'cafe-food',
+                categoryLabel: 'Cà phê & Ẩm thực',
+                distance: '300 m đi bộ',
+                desc: 'Nước dùng đậm đà mùi sả ruốc Huế, phục vụ sáng sớm đến trưa với mức giá thân thiện cho bà con.',
+                badgeColor: 'bg-hue-purple-soft text-hue-purple'
+            },
+            {
+                id: 3,
+                name: 'Tiệm Bánh Lọc & Nậm Dì Hoa',
+                category: 'cafe-food',
+                categoryLabel: 'Cà phê & Ẩm thực',
+                distance: '180 m trong khu vực',
+                desc: 'Bánh gói lá chuối nóng hổi mỗi chiều, thích hợp mua về ăn xế hoặc làm quà biếu bạn bè xa.',
+                badgeColor: 'bg-hue-purple-soft text-hue-purple'
+            },
+            {
+                id: 4,
+                name: 'Tạp Hóa & Nhu Yếu Phẩm Đầu Kiệt',
+                category: 'service',
+                categoryLabel: 'Dịch vụ & Tiện lợi',
+                distance: '40 m ngay cổng kiệt',
+                desc: 'Cung cấp đầy đủ thực phẩm khô, nước uống, rau sạch và các vật dụng sinh hoạt hằng ngày.',
+                badgeColor: 'bg-hue-moss-soft text-hue-moss'
+            },
+            {
+                id: 5,
+                name: 'Tiệm Giặt Sấy & Sửa Xe An Cựu',
+                category: 'service',
+                categoryLabel: 'Dịch vụ & Tiện lợi',
+                distance: '220 m dọc đường lớn',
+                desc: 'Phục vụ nhanh chóng, nhiệt tình, rất tiện lợi cho sinh viên, người đi làm và du khách lưu trú dài ngày.',
+                badgeColor: 'bg-hue-moss-soft text-hue-moss'
+            },
+            {
+                id: 6,
+                name: 'Homestay Nếp Nhà Cũ',
+                category: 'stay',
+                categoryLabel: 'Lưu trú',
+                distance: '90 m bên trong kiệt',
+                desc: 'Không gian lưu trú mộc mạc với sân vườn nhiều cây xanh, mang đến cảm giác ở nhà giữa lòng Huế.',
+                badgeColor: 'bg-[#F6EFE2] text-[#8C6A2E]'
+            }
+        ];
+
+        const placesGrid = document.getElementById('places-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderPlaces(filter = 'all') {
+            const filtered = filter === 'all'
+                ? placesData
+                : placesData.filter(item => item.category === filter);
+
+            placesGrid.innerHTML = filtered.map(place => `
+                <article class="bg-white rounded-3xl p-6 border border-hue-purple/10 soft-shadow card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold ${place.badgeColor}">
+                                ${place.categoryLabel}
+                            </span>
+                            <span class="text-xs font-medium text-hue-charcoal/55 flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                </svg>
+                                ${place.distance}
+                            </span>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-hue-purple mb-2">${place.name}</h3>
+                        <p class="text-sm text-hue-charcoal/75 leading-relaxed">${place.desc}</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-hue-purple', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-hue-charcoal', 'border', 'border-hue-purple/15');
+                });
+                btn.classList.add('bg-hue-purple', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-white', 'text-hue-charcoal', 'border', 'border-hue-purple/15');
+                renderPlaces(btn.dataset.filter);
+            });
+        });
+
+        renderPlaces('all');
+
+        // ===== 4. Bảng tin cộng đồng tương tác (Lưu tạm với localStorage) =====
+        const STORAGE_KEY = 'kiet50_bulletin_notes_v1';
+        const defaultNotes = [
+            {
+                id: 'def-1',
+                title: 'Lịch ra quân Chủ Nhật Xanh – dọn vệ sinh đường kiệt',
+                category: 'Vệ sinh',
+                author: 'Ban điều hành Tổ dân phố',
+                date: 'Chủ Nhật tuần này • 07:00',
+                content: 'Kính mời bà con các hộ gia đình trong kiệt 50 cùng tham gia quét dọn, phát quang cỏ dại và chăm sóc bồn hoa dọc lối đi để giữ gìn không gian xanh – sạch – sáng.'
+            },
+            {
+                id: 'def-2',
+                title: 'Thông báo họp sinh hoạt định kỳ quý mới',
+                category: 'Sinh hoạt',
+                author: 'Tổ trưởng dân phố',
+                date: 'Tối thứ Sáu • 19:30',
+                content: 'Nội dung chính: Trao đổi về công tác nâng cấp đèn chiếu sáng đầu kiệt và lắp đặt thêm chậu cây cảnh tạo bóng mát. Rất mong sự tham gia đông đủ của bà con.'
+            },
+            {
+                id: 'def-3',
+                title: 'Nhắc nhở an toàn trật tự & đỗ xe gọn gàng',
+                category: 'An toàn',
+                author: 'Cộng đồng Kiệt 50',
+                date: 'Cập nhật thường xuyên',
+                content: 'Kính mong các hộ gia đình và khách đến chơi đỗ xe máy sát mép tường để giữ lối đi thông thoáng cho xe đạp và bà con đi bộ qua lại.'
+            }
+        ];
+
+        function loadNotes() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : defaultNotes;
+            } catch (e) {
+                return defaultNotes;
+            }
+        }
+
+        function saveNotes(notes) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+            } catch (e) {
+                // Bỏ qua nếu trình duyệt chặn localStorage
+            }
+        }
+
+        let bulletinNotes = loadNotes();
+        const bulletinList = document.getElementById('bulletin-list');
+        const bulletinForm = document.getElementById('bulletin-form');
+
+        function getCategoryStyle(cat) {
+            switch (cat) {
+                case 'Vệ sinh': return 'bg-hue-moss-soft text-hue-moss';
+                case 'Sinh hoạt': return 'bg-hue-purple-soft text-hue-purple';
+                case 'An toàn': return 'bg-[#FCEEEB] text-[#A94438]';
+                default: return 'bg-[#F6EFE2] text-[#8C6A2E]';
+            }
+        }
+
+        function renderBulletins() {
+            bulletinList.innerHTML = bulletinNotes.map(note => `
+                <div class="bg-white rounded-3xl p-6 border border-hue-purple/10 soft-shadow">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold ${getCategoryStyle(note.category)}">
+                            ${note.category}
+                        </span>
+                        <span class="text-xs text-hue-charcoal/55">${note.date}</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-hue-purple mb-2">${note.title}</h3>
+                    <p class="text-sm text-hue-charcoal/80 leading-relaxed mb-3">${note.content}</p>
+                    <div class="text-xs text-hue-moss font-medium flex items-center gap-1.5">
+                        <span>— ${note.author}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        bulletinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const titleInput = document.getElementById('note-title');
+            const categoryInput = document.getElementById('note-category');
+            const authorInput = document.getElementById('note-author');
+            const contentInput = document.getElementById('note-content');
+
+            const now = new Date();
+            const formattedDate = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()} • Vừa đăng`;
+
+            const newNote = {
+                id: 'note-' + Date.now(),
+                title: titleInput.value.trim(),
+                category: categoryInput.value,
+                author: authorInput.value.trim() || 'Hộ dân Kiệt 50',
+                date: formattedDate,
+                content: contentInput.value.trim()
+            };
+
+            bulletinNotes.unshift(newNote);
+            saveNotes(bulletinNotes);
+            renderBulletins();
+            bulletinForm.reset();
+            showToast('Đã đăng thông báo mới lên bảng tin!');
+        });
+
+        renderBulletins();
+
+        // ===== 5. Sao chép địa chỉ nhanh (Tương thích iFrame) =====
+        const copyAddressBtn = document.getElementById('copy-address-btn');
+        copyAddressBtn.addEventListener('click', () => {
+            const address = document.getElementById('address-text').innerText.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = address;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép địa chỉ Kiệt 50 Phan Chu Trinh!');
+            } catch (err) {
+                showToast('Không thể sao chép tự động, vui lòng bôi đen địa chỉ.');
+            }
+            document.body.removeChild(tempInput);
+        });
+    </script>
+</body>
+</html>
